@@ -8,7 +8,7 @@ Standalone Next.js shell for Sales Mission. Project owns mission scheduling, fie
 - Responsive application shell with sidebar navigation
 - Tenant switcher placeholder for shared tenant context
 - Supabase browser/server client and session middleware scaffold
-- Protected dashboard route with Supabase login surface
+- Protected dashboard route with temporary shared-Supabase login surface
 - Placeholder dashboard only; no mission domain implementation yet
 
 ## Prerequisites
@@ -32,7 +32,20 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-`SUPABASE_SERVICE_ROLE_KEY` is optional and server-only. Never prefix it with `NEXT_PUBLIC_`, expose it to Client Components, or commit it.
+`SUPABASE_SERVICE_ROLE_KEY` is optional and server-only. Never prefix it with `NEXT_PUBLIC_`, expose it to Client Components, or commit it. Sales Mission must not use LeadEngine's service-role key.
+
+## Shared auth status
+
+LeadEngine is the source of truth for identity and tenant membership. LeadEngine currently has no cross-app SSO or versioned membership API. This app therefore keeps a temporary shared-Supabase login surface and a server-only adapter ready for the future `GET /api/v1/tenant-memberships` contract.
+
+Required future integration variables:
+
+```env
+LEADENGINE_API_BASE_URL=
+LEADENGINE_API_KEY=
+```
+
+Do not fill these until LeadEngine exposes and secures the API contract. Do not use direct LeadEngine database access.
 
 ## Quality checks
 
