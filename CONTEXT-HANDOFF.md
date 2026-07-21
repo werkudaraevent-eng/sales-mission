@@ -130,3 +130,7 @@ Do not implement full mission module before shell is validated.
 ## Prompt to resume
 
 > Lanjutkan proyek Sales Mission dari `CONTEXT-HANDOFF.md`. Buat scaffolding standalone Next.js di folder ini. Jangan ubah LeadEngine. Mulai dari app shell, tenant switcher placeholder, Supabase/auth scaffold, README, tests, lint, typecheck, dan build.
+
+## Cross-repo handoff
+
+Untuk implementasi sisi LeadEngine, buka file `LEADENGINE-AUTH-SSO-HANDOFF.md`. File itu berisi contract SSO, API tenant membership, security rules, migration, tests, dan prompt siap tempel ke chatbox LeadEngine.
