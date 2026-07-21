@@ -1,65 +1,22 @@
-import Image from "next/image";
+import { AppShell } from "@/components/app-shell";
+
+const metrics = [
+  { label: "Missions this week", value: "24", detail: "+12% from last week", tone: "positive" },
+  { label: "Awaiting response", value: "08", detail: "3 need attention today", tone: "warning" },
+  { label: "Completion rate", value: "87%", detail: "Across active teams", tone: "neutral" },
+];
+
+const upcomingMissions = [
+  { company: "Northstar Logistics", type: "Meeting", time: "Today · 10:30", owner: "AR", status: "Confirmed" },
+  { company: "Sagara Foods", type: "Visit", time: "Today · 14:00", owner: "DN", status: "Awaiting response" },
+  { company: "Vertex Manufacturing", type: "Follow Up", time: "Tomorrow · 09:00", owner: "MK", status: "Confirmed" },
+];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <AppShell><div className="space-y-8">
+    <header className="flex flex-col justify-between gap-5 border-b border-[var(--line)] pb-6 sm:flex-row sm:items-end"><div><p className="eyebrow">Tuesday, 21 July 2026</p><h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-[var(--ink)] sm:text-4xl">Good morning, Arif.</h1><p className="mt-2 max-w-xl text-sm leading-6 text-[var(--muted)]">Keep every mission moving. Here is the operational pulse for your business unit.</p></div><button className="button-primary" type="button">+ Schedule mission</button></header>
+    <section aria-label="Mission metrics" className="grid gap-4 md:grid-cols-3">{metrics.map((metric) => <article className="metric-card" key={metric.label}><p className="text-sm text-[var(--muted)]">{metric.label}</p><p className="mt-5 text-4xl font-semibold tracking-[-0.05em] text-[var(--ink)]">{metric.value}</p><p className={`mt-3 text-xs font-medium ${metric.tone === "positive" ? "text-[var(--teal)]" : metric.tone === "warning" ? "text-[var(--orange)]" : "text-[var(--muted)]"}`}>{metric.detail}</p></article>)}</section>
+    <section className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]"><article className="panel overflow-hidden"><div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4 sm:px-6"><div><p className="eyebrow">Operations</p><h2 className="mt-1 text-lg font-semibold text-[var(--ink)]">Upcoming missions</h2></div><a className="text-sm font-medium text-[var(--teal)] hover:underline" href="#missions">View all</a></div><div className="divide-y divide-[var(--line)]">{upcomingMissions.map((mission) => <div className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:px-6" key={`${mission.company}-${mission.time}`}><div className="flex items-center gap-3"><span className="avatar">{mission.owner}</span><div><p className="text-sm font-semibold text-[var(--ink)]">{mission.company}</p><p className="mt-1 text-xs text-[var(--muted)]">{mission.type} · {mission.time}</p></div></div><span className={`status-pill ${mission.status === "Confirmed" ? "status-confirmed" : "status-pending"}`}>{mission.status}</span><span className="hidden text-xs text-[var(--muted)] sm:block">{mission.owner}</span></div>)}</div></article>
+      <article className="panel p-5 sm:p-6"><p className="eyebrow">Workspace status</p><h2 className="mt-1 text-lg font-semibold text-[var(--ink)]">Shell ready</h2><p className="mt-3 text-sm leading-6 text-[var(--muted)]">Mission data, reporting, and dynamic forms will connect here after auth and tenant context are wired to production services.</p><div className="mt-6 space-y-3">{["Supabase auth scaffold", "Tenant context placeholder", "LeadEngine API boundary"].map((item) => <div className="flex items-center gap-3 text-sm text-[var(--ink)]" key={item}><span className="check-dot">✓</span>{item}</div>)}</div></article></section>
+  </div></AppShell>;
 }

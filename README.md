@@ -1,4 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sales Mission
+
+Standalone Next.js shell for Sales Mission. Project owns mission scheduling, field results, reporting, dynamic mission types, and operational settings. LeadEngine remains separate and is not modified by this repository.
+
+## Scope
+
+- Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4
+- Responsive application shell with sidebar navigation
+- Tenant switcher placeholder for shared tenant context
+- Supabase browser/server client and session middleware scaffold
+- Placeholder dashboard only; no mission domain implementation yet
+
+## Prerequisites
+
+- Node.js 20+
+- npm
+- Separate Supabase project for Sales Mission
+
+## Setup
+
+```text
+copy .env.example .env.local
+npm install
+npm run dev
+```
+
+Add real values to `.env.local` locally. Never commit secrets.
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
+## Quality checks
+
+```text
+npm run lint
+npm run typecheck
+npm test
+npm run test:e2e
+npm run build
+```
+
+Playwright browser install is required once for E2E work:
+
+```text
+npx playwright install chromium
+```
+
+## Boundaries
+
+- No direct database access to LeadEngine.
+- Company/contact data will use a LeadEngine API boundary.
+- Sales Mission stores external IDs plus snapshots for operational history.
+- Auth and tenant context are shared concepts, but credentials and business DB remain separate.
+
+## Next slices
+
+1. Connect shared auth and tenant context.
+2. Add API contract for LeadEngine company/contact lookup.
+3. Add mission scheduling domain and persistence.
 
 ## Getting Started
 
