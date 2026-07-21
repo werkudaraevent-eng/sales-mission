@@ -1,0 +1,5 @@
+import { LoginForm } from "@/components/login-form";
+
+export default function LoginPage() {
+  return <main className="grid min-h-screen place-items-center bg-[var(--background)] p-5"><section className="w-full max-w-md"><div className="mb-8 flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--teal)] text-sm font-bold text-white">SM</div><div><p className="text-sm font-bold text-[var(--ink)]">Sales Mission</p><p className="text-xs text-[var(--muted)]">Field operations workspace</p></div></div><div className="panel p-6 sm:p-8"><p className="eyebrow">Secure access</p><h1 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--ink)]">Sign in to continue</h1><p className="mt-2 text-sm leading-6 text-[var(--muted)]">Use your shared Sales Mission account. Tenant access comes from your membership.</p><LoginForm /></div></section></main>;
+}

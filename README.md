@@ -8,6 +8,7 @@ Standalone Next.js shell for Sales Mission. Project owns mission scheduling, fie
 - Responsive application shell with sidebar navigation
 - Tenant switcher placeholder for shared tenant context
 - Supabase browser/server client and session middleware scaffold
+- Protected dashboard route with Supabase login surface
 - Placeholder dashboard only; no mission domain implementation yet
 
 ## Prerequisites
@@ -30,6 +31,8 @@ Add real values to `.env.local` locally. Never commit secrets.
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
+
+`SUPABASE_SERVICE_ROLE_KEY` is optional and server-only. Never prefix it with `NEXT_PUBLIC_`, expose it to Client Components, or commit it.
 
 ## Quality checks
 
