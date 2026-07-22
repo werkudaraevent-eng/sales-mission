@@ -8,7 +8,7 @@ Standalone Next.js shell for Sales Mission. Project owns mission scheduling, fie
 - Responsive application shell with sidebar navigation
 - Tenant switcher placeholder for shared tenant context
 - Supabase browser/server client and session middleware scaffold
-- Protected dashboard route with temporary shared-Supabase login surface
+- Protected dashboard route with Microsoft Entra OAuth login
 - Placeholder dashboard only; no mission domain implementation yet
 
 ## Prerequisites
@@ -36,7 +36,25 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 ## Shared auth status
 
-LeadEngine is the source of truth for identity and tenant membership. LeadEngine currently has no cross-app SSO or versioned membership API. This app therefore keeps a temporary shared-Supabase login surface and a server-only adapter ready for the future `GET /api/v1/tenant-memberships` contract.
+LeadEngine is the source of truth for identity and tenant membership. Both apps may use the same Microsoft Entra App Registration, but each keeps its own Supabase project, users, and session cookies. This app uses Azure OAuth through its own Supabase project and keeps a server-only adapter ready for the future `GET /api/v1/tenant-memberships` contract.
+
+Local development uses port `3001` when LeadEngine already occupies `3000`:
+
+```text
+npm run dev -- -p 3001
+```
+
+Supabase Sales Mission URL Configuration must allow:
+
+```text
+http://localhost:3001/auth/callback
+```
+
+Azure provider callback in Entra remains the Supabase callback:
+
+```text
+https://lfudnmpcmgiopbtluuk.supabase.co/auth/v1/callback
+```
 
 Required future integration variables:
 

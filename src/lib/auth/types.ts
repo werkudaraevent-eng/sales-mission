@@ -12,6 +12,9 @@ export type AuthUser = {
   id: string;
   email: string;
   displayName: string;
+  identityProvider: string | null;
+  entraTenantId: string | null;
+  entraObjectId: string | null;
 };
 
 export type AuthContext = {
